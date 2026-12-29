@@ -1,0 +1,57 @@
+# Puts a version of Dummy Lap on the Releases page. It takes the installer from a
+# temporary branch, where it is in parts because GitHub refuses files over 100 MB,
+# or from an earlier release. A file whose checksum is different is never published.
+name: Publish a version
+on:
+  push:
+    branches: ["upload/v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version, such as v0.9.20
+        required: true
+      from:
+        description: Address of the release to copy the installer from
+        required: true
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the parts
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" \
+            "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" parts
+          cat parts/files/part-* > Dummy-Lap-Setup.exe
+          cp parts/files/SHA256SUMS parts/files/notes.md .
+          echo "TAG=${GITHUB_REF_NAME#upload/}" >> "$GITHUB_ENV"
+      - name: Get it from an earlier release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ inputs.tag }}
+          FROM: ${{ inputs.from }}
+        run: |
+          curl -fsSL -o Dummy-Lap-Setup.exe "$FROM/Dummy-Lap-Setup.exe"
+          curl -fsSL -o SHA256SUMS "$FROM/SHA256SUMS"
+          echo "Dummy Lap ${TAG#v} for Windows 10 and 11 (x64)." > notes.md
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum --check SHA256SUMS
+          gh release create "$TAG" Dummy-Lap-Setup.exe SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Dummy Lap ${TAG#v}" --notes-file notes.md
+      - name: Remove the temporary branch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
