@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="pictures/banner.png" alt="Dummy Lap. Just say it. It gets done. The bar shows “open chrome”, then “Opening Chrome”, and an answer about a budget.">
+  <img src="pictures/banner.png" alt="Dummy Lap. Just say it. It gets done. The bar, with its two eyes, shows “open chrome”, then “Opening Chrome”, and an answer about a budget.">
 </p>
 
 <p align="center">
@@ -15,6 +15,28 @@
 <p align="center">
   <img src="pictures/steps.png" alt="1. Say it, in English, Tamil or Tanglish. 2. It’s done: it sees your screen and does the clicking. 3. You decide: it asks before it sends, buys, deletes or moves something.">
 </p>
+
+## Meet the eyes
+
+Dummy Lap waits at the top of your screen as two blinking eyes.
+
+<table>
+  <tr>
+    <td align="center"><img src="pictures/eyes-rest.png" width="149" alt="Two resting eyes in a small pill"><br>Resting</td>
+    <td align="center"><img src="pictures/eyes-listening.png" width="149" alt="Wide orange eyes beside a Stop button"><br>Listening</td>
+    <td align="center"><img src="pictures/eyes-working.png" width="149" alt="Round eyes beside a Stop button"><br>Working</td>
+    <td align="center"><img src="pictures/eyes-done.png" width="149" alt="Happy eyes"><br>Done</td>
+  </tr>
+</table>
+
+| You do | It does |
+| :-- | :-- |
+| Tap the eyes once | Starts listening, or stops |
+| Tap twice | Goes to sleep. One tap wakes it |
+| Tap three times | Opens Settings |
+| Drag | Moves where you want it |
+
+<br>
 
 ## Try these first
 
@@ -49,10 +71,10 @@ If you speak Tamil, choose it under **Settings → Voice → Language**.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="pictures/setup-ai.png" alt="Setup lets you choose ChatGPT, a private AI on your PC, an API key or your own server"></td>
+    <td width="50%" valign="top"><img src="pictures/setup-ai.png" alt="Setup suggests an API key, and also offers ChatGPT, a private AI on your PC or your own server"></td>
     <td valign="top">
-      <b>ChatGPT</b><br>With the account you have.<br><br>
       <b>An API key</b><br>From Google, OpenAI, OpenRouter, Vercel, DeepSeek or TrustedRouter. With a <a href="https://aistudio.google.com/apikey">Google key</a> you talk to Gemini and hear it answer.<br><br>
+      <b>ChatGPT</b><br>With the account you have.<br><br>
       <b>A private AI on your PC</b><br>Free, after one 1.9 GB download.<br><br>
       <b>Your own server</b><br>If it’s OpenAI compatible.
     </td>
@@ -71,7 +93,7 @@ Dummy Lap is free. An API key can cost money at the company it’s from.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="pictures/settings.png" alt="Settings inside the bar"></td>
+    <td width="50%" valign="top"><img src="pictures/settings.png" alt="Settings open below the eyes"></td>
     <td width="50%" valign="top"><img src="pictures/settings-voice.png" alt="Voice settings: the language, answers out loud, whose voice and in which language"></td>
   </tr>
 </table>
